@@ -1,12 +1,13 @@
-@Entry
+import {banner} from "../../viewdata/home/banner"
 @Component
 export  struct SwiperList{
+  @Prop banner:Array<banner>;
   build() {
     Row(){
       Swiper(){
-        Image($rawfile("theMoonGD.png"));
-        Image($rawfile("theMoonGD.png"));
-        Image($rawfile("theMoonGD.png"));
+        ForEach(this.banner,(item:banner)=>{
+          Image(item.url).width("100%");
+        })
       }
     }
   }
